@@ -233,6 +233,39 @@ void runFollowLine()
     LbMotion.runLR(speed, speed);
   }
 }
+void check()
+{
+  LbIRLine.read();
+  line = LbIRLine.value();
+  LbIRLine.displayOnRGB(0x00ff00);
+  switch (line)
+  {
+  case 4:
+  case 14:
+  case 12:
+  case 8:
+    LbMotion.runLR(speed / 2, speed);
+    break;
+
+  case 2:
+  case 7:
+  case 3:
+  case 1:
+    LbMotion.runLR(speed, speed / 2);
+    break;
+
+  case 9:
+  case 13:
+  case 11:
+  case 10:
+  case 5:
+    test = 123;
+    break;
+
+  default:
+    LbMotion.runLR(speed, speed);
+  }
+}
 // Describe this function...
 void followLineCarefully()
 {
@@ -266,11 +299,8 @@ void followLine()
 
 void den_1()
 {
-    di_thang(9);
-    re_trai(90);
-    di_thang(7);
-    re_trai(52);
-    di_thang(9);
+    di_thang(24);
+    
   mau = Obj_detectColor();
   LbDelay(500);
 }
@@ -279,70 +309,24 @@ void xu_ly_1()
 {
     if (mau == "Blue")
     {
-        di_thang(12);
-        di_lui(8);
-        re_trai(52);
         
-        
-        di_thang(25);
-        
-        LbGripper.moveTo(90);
-        
-        di_lui(25);
-        re_phai(52);
-        di_thang(5);
-        
-          
-        LbGripper.moveTo(0);
-        di_lui(18);
-        re_phai(52);
-        doline(640);
+        di_thang(9);
+        di_lui(19);
+
         
         
     }
 
     else if (mau == "Green")
     {
-         di_thang(12);
-        di_lui(21);
-        re_trai(52);
-        doline(320);
-        
-        
-        
-        LbGripper.moveTo(90);
-        
-        di_lui(32);
-        re_phai(52);
-        di_thang(12);
-        
-          
-        LbGripper.moveTo(0);
-        di_lui(12);
-        re_phai(52);
-        doline(640);
+        di_thang(9);
+        di_lui(19);
     }
 
     else if (mau == "Purple")
     {
-        di_thang(12);
-        di_lui(21);
-        re_trai(138);
-        doline(320);
-        
-        
-        
-        LbGripper.moveTo(90);
-        
-        di_lui(32);
-        re_phai(138);
-        di_thang(12);
-        
-          
-        LbGripper.moveTo(0);
-        di_lui(12);
-        re_phai(52);
-        doline(640);
+        di_thang(9);
+        di_lui(19);
     }
 
     else
@@ -351,13 +335,6 @@ void xu_ly_1()
         dong();
 
         di_lui(9);
-        re_trai(90);
-        
-        di_thang(10);
-        mo();
-        di_lui(10);
-        re_phai(138);
-        doline(640);
         
     }
 }
@@ -365,7 +342,7 @@ void xu_ly_1()
 void den_2()
 {
 
-    re_phai(138);
+    
     di_thang(9);
    
     
@@ -379,86 +356,23 @@ void xu_ly_2()
 
   if (mau == "Purple")
   {
-    di_thang(12);
-        di_lui(21);
-        re_phai(52);
-        doline(960);
-        
-        
-        
-        LbGripper.moveTo(90);
-        re_phai(180);
-        doline(640);
-        re_phai(52);
-        
-        
-        di_thang(12);
-        
-          
-        LbGripper.moveTo(0);
-        di_lui(12);
-        re_trai(138);
-        doline(320);
-        re_phai(138);
+      di_thang(9);
+        di_lui(19);
 
   }
   else if (mau == "Green")
   {
 
-     di_thang(12);
-        di_lui(21);
-        re_phai(52);
-        doline(320);
-        re_phai(90);
-        doline(640);       
-        
-        
-        LbGripper.moveTo(90);
-        di_lui(32);
-        re_phai(90);
-        doline(320);
-        re_phai(52);
-        
-        
-        di_thang(12);
-        
-          
-        LbGripper.moveTo(0);
-        di_lui(12);
-        re_trai(138);
-        doline(320);
-        re_phai(138);
+        di_thang(9);
+        di_lui(19);
 
     
   }
 
   else if (mau == "Blue")
   {
-       di_thang(12);
-        di_lui(21);
-        re_phai(52);
-        doline(320);
-        re_phai(90);
-        doline(320); 
-        di_thang(6);
-        re_trai(90);
-        di_thang(18.5);      
-        
-        
-        LbGripper.moveTo(90);
-        di_lui(18.5);
-        re_trai(90);
-        di_thang(6);
-        doline(320);
-        re_trai(52);
-        di_thang(12);
-        
-          
-        LbGripper.moveTo(0);
-        di_lui(12);
-        re_trai(138);
-        doline(320);
-        re_phai(138);
+        di_thang(9);
+        di_lui(19);
         
         
   }
@@ -472,22 +386,6 @@ void xu_ly_2()
     dong();
     di_lui(9);
 
-        
-        re_phai(52);
-        
-        
-        doline(640);
-        re_phai(52);
-        di_thang(12);
-        di_lui(4);
-        mo();
-        di_lui(8);
-        re_phai(138);
-        doline(320);
-        re_trai(90);
-        doline(320);
-        re_phai(138);
-       
   }
 }
 void den_3()
@@ -503,37 +401,24 @@ void xu_ly_3()
 
   if (mau == "Purple")
   {
-    di_thang(10);  
-    di_lui(19);
-    re_phai(138);
-    doline(400);
-
-   re_trai(90);
-   di_thang(10);
+    di_thang(6);
+    di_lui(15);
 
   }
 
   else if (mau == "Green")
   {
-    di_thang(10);  
-    di_lui(19);
-    re_phai(138);
-    doline(400);
+    di_thang(6);
+    di_lui(15);
 
-   re_trai(90);
-   di_thang(10);
 
   }
 
   else if (mau == "Blue")
   {
-    di_thang(10);  
-    di_lui(19);
-    re_phai(138);
-    doline(400);
+    di_thang(6);
+    di_lui(15);
 
-   re_trai(90);
-   di_thang(10);
   }
 
   else
@@ -541,33 +426,14 @@ void xu_ly_3()
     // RED / YELLOW / MYSTERY
     // Gap khoi o nhiem dua ve CRL
 
-    dong();
+    dong();  
     di_lui(9);
     
-    re_phai(138);
-    doline(400);
-
-   re_trai(90);
-   di_thang(10);
   }
 }
 
 
 
-void veCRL()
-{
-    
-    di_lui(10);
-    di_thang(10);
-    re_phai(90);
-    re_trai(90);  
-
-    //do line
-    speed = 2000;
-    distance = 320;
-    followLine();
-    LbMotion.stopAndWait();
-}
 void setup()
 {
   Leanbot.begin(); // initialize Leanbot
@@ -578,14 +444,9 @@ void setup()
 
 void loop()
 {
-  LbMission.begin(TB1A + TB1B);
+  
   den_1();
-  xu_ly_1();
- 
-  den_2();
-  xu_ly_2();
-    den_3();
-  xu_ly_3();
+  
 
   LbMission.end();
 }
